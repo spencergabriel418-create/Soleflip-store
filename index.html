@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090909">
+<title>SOLEFLIP | Find the Pair. Own the Deal.</title>
+<style>
+:root{--bg:#090909;--panel:#151515;--line:#303030;--red:#f33b3b;--muted:#aaa;--white:#f7f7f7}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--white);font:15px Arial,sans-serif}a{color:inherit;text-decoration:none}
+header{position:sticky;top:0;background:#0b0b0bf2;border-bottom:1px solid var(--line);z-index:5}
+.wrap{width:min(1100px,92%);margin:auto}.nav{height:68px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.logo{font-size:25px;font-weight:900;letter-spacing:-1px}.logo span,.red{color:var(--red)}
+nav{display:flex;gap:18px;font-size:13px;color:#ddd}
+.hero{padding:76px 0 58px;background:radial-gradient(ellipse at 80% 30%,#541919,transparent 40%),#101010}
+.kicker{font-size:11px;letter-spacing:3px;color:var(--red);font-weight:bold}
+h1{font-size:clamp(48px,9vw,90px);line-height:.94;letter-spacing:-5px;margin:18px 0}
+.hero p{max-width:550px;color:#ccc;line-height:1.7}
+.btn{border:0;background:var(--red);color:white;padding:12px 16px;border-radius:6px;font-weight:bold;cursor:pointer;display:inline-block}
+.btn.dark{background:#292929}.btn.small{padding:8px 11px;font-size:12px}
+section{padding:54px 0}.section-head{margin-bottom:22px}h2{font-size:32px;letter-spacing:-1px;margin:8px 0}
+.muted{color:var(--muted);font-size:13px;line-height:1.6}
+.catalog-tools{display:flex;gap:9px;flex-wrap:wrap;margin:18px 0}
+input,select,textarea{width:100%;background:#202020;color:white;border:1px solid #444;border-radius:6px;padding:12px;font:inherit}
+input:focus,select:focus,textarea:focus{outline:1px solid var(--red)}
+.catalog-tools input{flex:1;min-width:180px}.catalog-tools select{width:auto}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.card img,.placeholder{width:100%;height:220px;object-fit:cover;background:#222}
+.placeholder{display:grid;place-items:center;color:#777;font-size:42px;font-weight:900}
+.card-body{padding:16px}.card h3{margin:0 0 8px;font-size:18px}.price{font-size:23px;font-weight:900;margin:14px 0}
+.pill{display:inline-block;border:1px solid #555;border-radius:20px;padding:5px 9px;font-size:10px;color:#ddd}
+.empty{border:1px dashed #555;border-radius:10px;padding:30px;text-align:center;color:#aaa;grid-column:1/-1}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:20px}
+.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field label{display:block;color:#bbb;font-size:12px;margin:0 0 6px}
+.field.full{grid-column:1/-1}.field textarea{min-height:85px}
+.form-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:15px}
+.listing-row{display:flex;justify-content:space-between;gap:12px;align-items:center;border-top:1px solid var(--line);padding:12px 0;flex-wrap:wrap}
+.musicbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:#171717;border:1px solid var(--line);padding:15px;border-radius:9px}
+.policy{background:#171313;border:1px solid #513030;border-radius:9px;padding:18px;color:#ddd;font-size:13px;line-height:1.7}
+footer{border-top:1px solid var(--line);padding:30px 0;text-align:center;color:#999;font-size:12px}
+dialog{width:min(600px,92%);background:#151515;color:white;border:1px solid #555;border-radius:12px;padding:22px}
+dialog::backdrop{background:#000c}.close{float:right;background:none;border:0;color:white;font-size:25px}
+@media(max-width:750px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){nav{gap:10px;font-size:11px}.grid{grid-template-columns:1fr}.formgrid{grid-template-columns:1fr}.field.full{grid-column:auto}h1{letter-spacing:-3px}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav"><a class="logo" href="#">SOLE<span>FLIP.</span></a><nav><a href="#shop">SHOP</a><a href="#add">ADD SHOES</a><a href="#policies">POLICIES</a></nav></div></header>
+<main>
+<section class="hero"><div class="wrap"><div class="kicker">THE LOCAL SNEAKER FIND</div><h1>FIND THE PAIR.<br><span class="red">OWN THE DEAL.</span></h1><p>Good finds. Honest condition details. Straightforward local deals. Browse the collection or add your next pair below.</p><a class="btn" href="#shop">EXPLORE THE COLLECTION →</a></div></section>
+<section class="wrap" id="shop"><div class="section-head"><div class="kicker">THE LINEUP</div><h2>AVAILABLE PAIRS.</h2><p class="muted">No sample shoes are displayed. Your real listings will appear here after you add them.</p></div>
+<div class="catalog-tools"><input id="search" placeholder="Search brand, model or size"><select id="sort"><option value="new">Newest first</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option></select></div>
+<div class="grid" id="products"></div></section>
+<section class="wrap" id="add"><div class="section-head"><div class="kicker">OWNER TOOLS</div><h2>ADD A PAIR.</h2><p class="muted">This form is intentionally visible and simple in this starter version. Anyone who visits the public site can use it, so this is for testing only—not secure owner access.</p></div>
+<div class="panel"><form id="shoeForm"><div class="formgrid">
+<div class="field"><label for="brand">Brand *</label><input id="brand" required placeholder="Nike"></div>
+<div class="field"><label for="model">Model *</label><input id="model" required placeholder="Air Jordan 1"></div>
+<div class="field"><label for="size">Size *</label><input id="size" required placeholder="US Men's 10"></div>
+<div class="field"><label for="price">Price (USD) *</label><input id="price" type="number" min="1" step=".01" required placeholder="65"></div>
+<div class="field"><label for="condition">Condition *</label><select id="condition"><option>Like New</option><option>Excellent</option><option selected>Good</option><option>Fair</option></select></div>
+<div class="field"><label for="status">Status</label><select id="status"><option>Available</option><option>Pending</option><option>Sold</option></select></div>
+<div class="field full"><label for="photo">Main photo URL (must start with https://)</label><input id="photo" type="url" placeholder="https://example.com/my-shoe-photo.jpg"></div>
+<div class="field full"><label for="details">Condition, wear and details *</label><textarea id="details" required placeholder="Describe the actual shoes honestly, including scuffs, marks or defects."></textarea></div>
+</div><div class="form-actions"><button class="btn" type="submit">ADD THIS SHOE</button><button class="btn dark" type="reset">CLEAR FORM</button></div></form>
+<p class="muted" id="saveNote">Listings are saved in this browser on this device. They do not automatically sync to other visitors.</p>
+<div id="manage" style="margin-top:25px"><h3>YOUR LISTINGS</h3><div id="manager"></div></div></div></section>
+<section class="wrap"><div class="section-head"><div class="kicker">SHOP SOUNDTRACK</div><h2>MUSIC WHILE YOU BROWSE.</h2><p class="muted">Add a music file you own or have permission to use. Most phones block automatic playback, so visitors must press Play.</p></div>
+<div class="musicbar"><button class="btn" id="musicButton" type="button">▶ PLAY MUSIC</button><span class="muted" id="musicStatus">Add your licensed audio file named <b>music.mp3</b> to the same GitHub folder as index.html.</span><audio id="music" src="music.mp3" loop preload="none"></audio></div>
+</section>
+<section class="wrap" id="policies"><div class="kicker">STRAIGHT-UP POLICIES</div><h2>BUY WITH CONFIDENCE.</h2><div class="policy">
+<strong>Honest listings:</strong> Describe wear and defects accurately. Do not claim a shoe is authenticated unless that has genuinely been established.<br><br>
+<strong>Contact is not a purchase:</strong> A message does not reserve an item or complete a sale. Buyer and seller must expressly agree on the item, price and exchange details.<br><br>
+<strong>Safe exchanges:</strong> Involve a parent or guardian and meet in a public place during daytime. Inspect the exact shoes before deciding to buy. Do not meet strangers alone or publish a home address.<br><br>
+<strong>Payment:</strong> This site does not take online payments. Arrange payment directly at the agreed exchange. Any final-sale terms remain subject to applicable law and do not remove rights that cannot legally be waived.
+</div></section>
+</main>
+<footer><div class="logo">SOLE<span>FLIP.</span></div>FIND THE PAIR. OWN THE DEAL.<br>Independent resale storefront; not affiliated with Nike, Jordan Brand or other manufacturers.</footer>
+<dialog id="detailsDialog"><button class="close" id="closeDialog" aria-label="Close">×</button><div id="dialogContent"></div></dialog>
+<script>
+const KEY="soleflip_simple_inventory_v1";
+let items=[];
+try{const saved=localStorage.getItem(KEY);items=saved?JSON.parse(saved):[];if(!Array.isArray(items))items=[];}catch(e){items=[];}
+const $=id=>document.getElementById(id);
+const escapeHTML=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const cash=n=>new Intl.NumberFormat("en-US",{style:"currency",currency:"USD"}).format(n);
+function persist(){try{localStorage.setItem(KEY,JSON.stringify(items));$("saveNote").textContent="Saved on this device. To show changes to everyone, the site needs a shared database or you must update the published file.";return true;}catch(e){$("saveNote").textContent="Could not save: browser storage may be full. Try a smaller photo or fewer listings.";return false;}}
+function render(){
+ let list=items.filter(x=>x.status!=="Sold" && (x.brand+" "+x.model+" "+x.size).toLowerCase().includes($("search").value.toLowerCase()));
+ if($("sort").value==="low")list.sort((a,b)=>a.price-b.price);
+ if($("sort").value==="high")list.sort((a,b)=>b.price-a.price);
+ if($("sort").value==="new")list.sort((a,b)=>b.created-a.created);
+ $("products").innerHTML=list.length?list.map(x=>`<article class="card">${x.photo?`<img src="${escapeHTML(x.photo)}" alt="${escapeHTML(x.brand+" "+x.model)}">`:'<div class="placeholder">SF.</div>'}<div class="card-body"><span class="pill">${escapeHTML(x.condition)} · ${escapeHTML(x.status)}</span><h3>${escapeHTML(x.brand)} ${escapeHTML(x.model)}</h3><div class="muted">Size: ${escapeHTML(x.size)}</div><div class="price">${cash(x.price)}</div><button class="btn small" data-detail="${escapeHTML(x.id)}">VIEW DETAILS</button></div></article>`).join(""):'<div class="empty">NO SHOES LISTED YET.<br>Add your first pair using the form below.</div>';
+ $("manager").innerHTML=items.length?items.map(x=>`<div class="listing-row"><div><b>${escapeHTML(x.brand)} ${escapeHTML(x.model)}</b><div class="muted">${escapeHTML(x.size)} · ${cash(x.price)} · ${escapeHTML(x.status)}</div></div><div><button class="btn dark small" data-toggle="${escapeHTML(x.id)}">Change status</button> <button class="btn dark small" data-delete="${escapeHTML(x.id)}">Delete</button></div></div>`).join(""):'<p class="muted">No listings yet.</p>';
+}
+$("shoeForm").addEventListener("submit",e=>{
+ e.preventDefault();
+ const photo=$("photo").value.trim();
+ if(photo){try{if(new URL(photo).protocol!=="https:")throw 0;}catch(e){alert("Please use a valid HTTPS photo URL, or leave the photo field blank.");return;}}
+ const item={id:String(Date.now())+Math.random().toString(16).slice(2),brand:$("brand").value.trim(),model:$("model").value.trim(),size:$("size").value.trim(),price:Number($("price").value),condition:$("condition").value,status:$("status").value,photo,details:$("details").value.trim(),created:Date.now()};
+ if(!item.brand||!item.model||!item.size||!item.details||!Number.isFinite(item.price)||item.price<=0){alert("Please complete all required fields.");return;}
+ items.unshift(item);if(persist()){e.target.reset();render();alert("Your shoe was added!");}
+});
+$("manager").addEventListener("click",e=>{
+ const del=e.target.closest("[data-delete]"),tog=e.target.closest("[data-toggle]");
+ if(del){if(confirm("Delete this listing?")){items=items.filter(x=>x.id!==del.dataset.delete);persist();render();}}
+ if(tog){const item=items.find(x=>x.id===tog.dataset.toggle);if(!item)return;const next=prompt("Type Available, Pending, or Sold",item.status);if(["Available","Pending","Sold"].includes(next)){item.status=next;persist();render();}}
+});
+$("products").addEventListener("click",e=>{const b=e.target.closest("[data-detail]");if(!b)return;const x=items.find(p=>p.id===b.dataset.detail);if(!x)return;$("dialogContent").innerHTML=`<div class="kicker">SOLEFLIP LISTING</div><h2>${escapeHTML(x.brand)} ${escapeHTML(x.model)}</h2><p class="muted">Size: ${escapeHTML(x.size)} · ${escapeHTML(x.condition)} · ${cash(x.price)}</p><p>${escapeHTML(x.details)}</p><p class="muted">Contact the seller using the business contact details provided separately. Arrange a safe public exchange with a parent or guardian present.</p>`;$("detailsDialog").showModal();});
+$("closeDialog").addEventListener("click",()=>$("detailsDialog").close());
+$("search").addEventListener("input",render);$("sort").addEventListener("change",render);
+$("musicButton").addEventListener("click",async()=>{const a=$("music");if(a.paused){try{await a.play();$("musicButton").textContent="Ⅱ PAUSE MUSIC";$("musicStatus").textContent="Music is playing. Visitors can pause it any time.";}catch(e){$("musicStatus").textContent="Couldn't play music. Check that music.mp3 is uploaded beside index.html and is a permitted audio file.";}}else{a.pause();$("musicButton").textContent="▶ PLAY MUSIC";$("musicStatus").textContent="Music paused."; }});
+render();
+</script>
+</body>
+                                                                                         </html>
